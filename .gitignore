@@ -9,3 +9,4 @@ cmake-build-*
 *.iml
 
 **/*/build/
+_install
