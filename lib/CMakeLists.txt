@@ -8,3 +8,27 @@ ADD_LIBRARY(hello SHARED ${LIBHELLO_SRC})
 # 你不需要写全libhello.so，只需要填写hello即可，cmake系统会自动为你生成 libhello.X(windows下是hello.dll)
 
 ADD_LIBRARY(hello_static STATIC ${LIBHELLO_SRC})
+
+#静态库hello_static重命名输出hello
+SET_TARGET_PROPERTIES(hello_static PROPERTIES OUTPUT_NAME "hello")
+
+#会报 ninja: error: build.ninja:150: multiple rules generate dist/hello.lib
+#
+# Windows/MSVC 下，动态库的「导入库」和静态库都叫 *.lib（均属 ARCHIVE 类别），
+# 放在同一个 dist/ 会冲突（multiple rules generate dist/hello.lib）。
+# 把静态库单独输出到 dist_static，让两者同名但不同目录。
+#IF(WIN32)
+IF(MSVC)
+    SET_TARGET_PROPERTIES(hello_static PROPERTIES
+        ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/dist_static)
+ENDIF()
+
+# 默认你看不到动态库生成的那个hello.lib, 想要看到需要↓
+# 一行开关让 CMake 全量导出(仅 MSVC,适合 C 接口):
+# set_target_properties(hello PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS O
+IF(MSVC)
+    SET_TARGET_PROPERTIES(hello PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+ENDIF()
+
+#GET_TARGET_PROPERTY(OUTPUT_VALUE hello_static OUTPUT_NAME)
+#MESSAGE(STATUS "This is the hello_static OUTPUT_NAME:${OUTPUT_VALUE}")
