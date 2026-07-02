@@ -1,8 +1,7 @@
 #ifndef HELLO_H
 #define HELLO_H
 
-#include <stdio.h>
+/* 对齐 src/main.c 里的 sayHello() 调用 */
+void sayHello(void);
 
-void HelloFunc(void) ;
-
-#endif
+#endif /* HELLO_H */

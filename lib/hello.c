@@ -1,7 +1,6 @@
 #include "hello.h"
+#include <stdio.h>
 
-void HelloFunc(void) {
-	printf("Hello World!\n");
-
-	return;
+void sayHello(void) {
+    printf("Hello World!\n");
 }

@@ -1,3 +1,0 @@
-[调用 project() 之前]
-CMAKE_SOURCE_DIR   = E:/doc/code/language/c-core_tutorial/core
-PROJECT_SOURCE_DIR = []
