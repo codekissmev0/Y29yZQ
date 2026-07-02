@@ -1,5 +1,28 @@
 cmake_minimum_required(VERSION 4.3)
 
+#region ===== DEMO BEGIN: 子目录里再声明一个 project()，看变量如何变化 =====
+project(sub_lib)
+set(_DEMO_OUT "${CMAKE_SOURCE_DIR}/_var_demo.txt")
+message("==================== [lib/CMakeLists.txt] (含自己的 project(sub_lib)) ====================")
+message("CMAKE_SOURCE_DIR     = ${CMAKE_SOURCE_DIR}")
+message("PROJECT_SOURCE_DIR   = ${PROJECT_SOURCE_DIR}")
+message("hellolib_SOURCE_DIR  = ${hellolib_SOURCE_DIR}")
+message("sub_lib_SOURCE_DIR   = ${sub_lib_SOURCE_DIR}")
+message("CMAKE_BINARY_DIR     = ${CMAKE_BINARY_DIR}")
+message("PROJECT_BINARY_DIR   = ${PROJECT_BINARY_DIR}")
+message("hellolib_BINARY_DIR  = ${hellolib_BINARY_DIR}")
+message("sub_lib_BINARY_DIR   = ${sub_lib_BINARY_DIR}")
+file(APPEND "${_DEMO_OUT}" "===== [lib/CMakeLists.txt] (含 project(sub_lib)) =====\n")
+file(APPEND "${_DEMO_OUT}" "CMAKE_SOURCE_DIR     = ${CMAKE_SOURCE_DIR}\n")
+file(APPEND "${_DEMO_OUT}" "PROJECT_SOURCE_DIR   = ${PROJECT_SOURCE_DIR}\n")
+file(APPEND "${_DEMO_OUT}" "hellolib_SOURCE_DIR  = ${hellolib_SOURCE_DIR}\n")
+file(APPEND "${_DEMO_OUT}" "sub_lib_SOURCE_DIR   = ${sub_lib_SOURCE_DIR}\n")
+file(APPEND "${_DEMO_OUT}" "CMAKE_BINARY_DIR     = ${CMAKE_BINARY_DIR}\n")
+file(APPEND "${_DEMO_OUT}" "PROJECT_BINARY_DIR   = ${PROJECT_BINARY_DIR}\n")
+file(APPEND "${_DEMO_OUT}" "hellolib_BINARY_DIR  = ${hellolib_BINARY_DIR}\n")
+file(APPEND "${_DEMO_OUT}" "sub_lib_BINARY_DIR   = ${sub_lib_BINARY_DIR}\n")
+#endregion ===== DEMO END =====
+
 set(LIBHELLO_SRC hello.c)
 
 SET(LIBRARY_OUTPUT_PATH ${PROJECT_BINARY_DIR}/dist)

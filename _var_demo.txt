@@ -1,0 +1,17 @@
+===== [顶层 CMakeLists.txt] =====
+CMAKE_SOURCE_DIR     = E:/doc/code/language/c-core_tutorial/core
+PROJECT_SOURCE_DIR   = E:/doc/code/language/c-core_tutorial/core
+hellolib_SOURCE_DIR  = E:/doc/code/language/c-core_tutorial/core
+CMAKE_BINARY_DIR     = E:/doc/code/language/c-core_tutorial/core/cmake-build-debug-vs
+PROJECT_BINARY_DIR   = E:/doc/code/language/c-core_tutorial/core/cmake-build-debug-vs
+hellolib_BINARY_DIR  = E:/doc/code/language/c-core_tutorial/core/cmake-build-debug-vs
+
+===== [lib/CMakeLists.txt] (含 project(sub_lib)) =====
+CMAKE_SOURCE_DIR     = E:/doc/code/language/c-core_tutorial/core
+PROJECT_SOURCE_DIR   = E:/doc/code/language/c-core_tutorial/core/lib
+hellolib_SOURCE_DIR  = E:/doc/code/language/c-core_tutorial/core
+sub_lib_SOURCE_DIR   = E:/doc/code/language/c-core_tutorial/core/lib
+CMAKE_BINARY_DIR     = E:/doc/code/language/c-core_tutorial/core/cmake-build-debug-vs
+PROJECT_BINARY_DIR   = E:/doc/code/language/c-core_tutorial/core/cmake-build-debug-vs/lib
+hellolib_BINARY_DIR  = E:/doc/code/language/c-core_tutorial/core/cmake-build-debug-vs
+sub_lib_BINARY_DIR   = E:/doc/code/language/c-core_tutorial/core/cmake-build-debug-vs/lib
