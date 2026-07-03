@@ -12,3 +12,4 @@ cmake-build-*
 _install
 _curl_install
 curl-test.txt
+curl-conan-test.txt
